@@ -1,26 +1,40 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import Alumno from "./Alumno";
 
-function App() {
+const App = () => {
+  const alumnos = ["Alumno1", "Alumno2", "Alumno3", "Alumno5"];
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ 
+      padding: "40px", 
+      backgroundColor: "#f9fafb",
+      minHeight: "100vh"
+    }}>
+      <h1 style={{ 
+        textAlign: "center", 
+        marginBottom: "30px",
+        color: "#1f2937"
+      }}>
+        Lista de Asistencia
+      </h1>
+      <div style={{ 
+        display: "flex", 
+        flexWrap: "wrap", 
+        gap: "20px",
+        justifyContent: "center",
+        maxWidth: "1200px",
+        margin: "0 auto"
+      }}>
+        {alumnos.map((nombre, i) => (
+          <Alumno 
+            key={i} 
+            nombre={nombre}
+            onToggle={(presente) => console.log(`${nombre}: ${presente ? "Presente" : "Ausente"}`)}
+          />
+        ))}
+      </div>
     </div>
   );
-}
+};
 
 export default App;
